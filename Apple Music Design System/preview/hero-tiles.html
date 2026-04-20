@@ -1,0 +1,26 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body{padding:20px;background:var(--am-bg);display:flex;gap:20px;}
+  .tile{width:300px;}
+  .eyebrow{font-size:10px;font-weight:500;letter-spacing:0.06em;text-transform:uppercase;color:var(--am-fg-3);margin-bottom:6px;}
+  .title{font-family:var(--am-font-display);font-size:18px;font-weight:600;color:var(--am-fg-1);letter-spacing:-0.01em;margin-bottom:2px;line-height:22px;}
+  .sub{font-size:13px;color:var(--am-fg-3);margin-bottom:10px;}
+  .art{position:relative;height:180px;border-radius:6px;overflow:hidden;background:linear-gradient(135deg,#4b2d6e,#0a0614);}
+  .art::after{content:"";position:absolute;inset:0;background:linear-gradient(to top, rgba(0,0,0,0.72) 0%, rgba(0,0,0,0) 60%);}
+  .overlay{position:absolute;bottom:12px;left:14px;right:14px;color:#fff;font-size:12px;line-height:15px;z-index:2;}
+  .tile.k .art{background:linear-gradient(135deg,#0b1a3d 0%, #1a3560 50%, #050914 100%);}
+  .tile.k .art::before{content:"KPOPWRLD";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-family:var(--am-font-display);font-weight:700;font-size:32px;color:#fff;letter-spacing:2px;z-index:1;}
+</style></head><body>
+  <div class="tile">
+    <div class="eyebrow">최신 라디오 에피소드</div>
+    <div class="title">IVE</div>
+    <div class="sub">두포로우바이아우게디더</div>
+    <div class="art"><div class="overlay">드림을 이끄는 걸그룹 아이브의 드림…</div></div>
+  </div>
+  <div class="tile k">
+    <div class="eyebrow">얼터너티브 플레이리스트</div>
+    <div class="title">KPOPWRLD</div>
+    <div class="sub">Apple Music K-Pop</div>
+    <div class="art"><div class="overlay">드림짜던 인기가의 장신과 신곡으로 아우러진 K-Pop 뉴버스</div></div>
+  </div>
+</body></html>

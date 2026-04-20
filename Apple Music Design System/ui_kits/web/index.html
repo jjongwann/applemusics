@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <title>Apple Music — Web UI Kit</title>
+  <link rel="stylesheet" href="../../colors_and_type.css">
+  <link rel="stylesheet" href="web.css">
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel" src="Icons.jsx"></script>
+  <script type="text/babel" src="Sidebar.jsx"></script>
+  <script type="text/babel" src="TransportBar.jsx"></script>
+  <script type="text/babel" src="Tiles.jsx"></script>
+  <script type="text/babel" src="TrackList.jsx"></script>
+
+  <script type="text/babel">
+    const HEROES = [
+      {
+        eyebrow: "최신 라디오 에피소드",
+        title: "IVE",
+        subtitle: "두포로우바이아우게디더",
+        art: "../../assets/art-hero-1.jpg",
+        description: "드림을 이끄는 걸그룹 아이브의 드림…"
+      },
+      {
+        eyebrow: "신곡 믹스 앨범",
+        title: "7TH YEAR: A Moment of Stillness in the Thorns",
+        subtitle: "PI AVF",
+        art: "../../assets/art-hero-2.jpg",
+        description: "7년간 긴 이상의 시간을 내린 소년들의 서사, 그 끝으로 피어나는 다시"
+      },
+      {
+        eyebrow: "얼터너티브 플레이리스트",
+        title: "KPOPWRLD",
+        subtitle: "Apple Music K-Pop",
+        art: "../../assets/art-hero-3.jpg",
+        variant: "wordmark",
+        description: "드림짜던 인기가의 장신과 신곡으로 아우러진 K-Pop 뉴버스"
+      },
+    ];
+
+    const TRACKS = [
+      { id:'1',  title:'city time',       artist:'hanbee',          art:'../../assets/art-01.jpg' },
+      { id:'2',  title:'너에게로 갈래',    artist:'갈',              art:'../../assets/art-02.jpg' },
+      { id:'3',  title:'Stick With You',  artist:'두포로우바이아우게디더', art:'../../assets/art-03.jpg' },
+      { id:'4',  title:'swipe_feat_lou_garcia_v1.mp3', artist:'혁잔, Lou Garcia', art:'../../assets/art-04.jpg' },
+      { id:'5',  title:'긴 여름',          artist:'YR',              art:'../../assets/art-05.jpg' },
+      { id:'6',  title:'Memory Overflow', artist:'HeMeets',         art:'../../assets/art-06.jpg' },
+      { id:'7',  title:'Born Savage',     artist:'PI AVF',          art:'../../assets/art-07.jpg' },
+      { id:'8',  title:'drop dead',       artist:'Olivia Rodrigo',  art:'../../assets/art-08.jpg' },
+      { id:'9',  title:'Voyager',         artist:'Xdinary Heroes',  art:'../../assets/art-09.jpg' },
+      { id:'10', title:'사랑은 그렇게 오더라고', artist:'아사트리드', art:'../../assets/art-10.jpg' },
+      { id:'11', title:'맥퀸권',          artist:'기러브이',        art:'../../assets/art-11.jpg' },
+      { id:'12', title:'Heresy (Nine Inch Noize Version)', artist:'Nine Inch Nails, Boys Noize', art:'../../assets/art-12.jpg' },
+      { id:'13', title:'Rock Solid (feat. Anderson .Paak)', artist:'대응', art:'../../assets/art-03.jpg' },
+      { id:'14', title:'A Moment Like That', artist:'The Jungle Giants', art:'../../assets/art-04.jpg' },
+      { id:'15', title:'Bubee (Korean Ver.)', artist:'마일링',       art:'../../assets/art-05.jpg' },
+      { id:'16', title:'Middle of Nowhere', artist:'Kacey Musgraves', art:'../../assets/art-06.jpg' },
+    ];
+
+    function App() {
+      const [playing, setPlaying] = React.useState(false);
+      const [current, setCurrent] = React.useState('new');
+      const [track, setTrack]     = React.useState(null);
+
+      const handlePlay = (t) => { setTrack(t); setPlaying(true); };
+
+      return (
+        <div className="am-app" data-screen-label="01 New Music">
+          <TransportBar
+            playing={playing}
+            track={track}
+            onTogglePlay={() => setPlaying(p => !p)}
+          />
+          <Sidebar current={current} onNavigate={setCurrent} />
+          <main className="am-content">
+            <h1 className="am-page-h1">새로운 음악</h1>
+            <HeroShelf>
+              {HEROES.map(h => <HeroTile key={h.title} {...h} />)}
+            </HeroShelf>
+
+            <ShelfHeader title="최신곡" onSeeAll={() => {}}/>
+            <TrackGrid tracks={TRACKS} onPlay={handlePlay}/>
+
+            <ShelfHeader title="탑 플레이리스트" onSeeAll={() => {}}/>
+            <div style={{display:'grid',gridTemplateColumns:'repeat(6,minmax(0,1fr))',gap:20,marginBottom:40}}>
+              {TRACKS.slice(0,6).map(t => (
+                <AlbumTile key={'a-'+t.id} art={t.art} title={t.title} artist={t.artist}/>
+              ))}
+            </div>
+          </main>
+          <UpsellBanner />
+        </div>
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+  </script>
+</body>
+</html>

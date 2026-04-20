@@ -1,0 +1,187 @@
+/* ------------------------------------------------------------------
+   Apple Music Design System — Colors & Type
+   Dark-mode-first (the web player defaults to dark).
+   Reconstructed from reference screenshot + Apple HIG conventions.
+   ------------------------------------------------------------------ */
+
+:root {
+  /* ============ COLORS ============ */
+
+  /* Surfaces */
+  --am-bg:             #1E1E1E;  /* app background */
+  --am-bg-elev-1:      #242424;  /* subtle raised surface */
+  --am-bg-elev-2:      #2A2A2A;  /* track row hover, input bg */
+  --am-bg-sidebar:     #000000;  /* sidebar + transport base */
+  --am-bg-chrome:      rgba(20,20,20,0.72); /* blurred transport overlay */
+
+  /* Text */
+  --am-fg-1:           #FFFFFF;  /* primary */
+  --am-fg-2:           #D1D1D1;  /* secondary */
+  --am-fg-3:           #9A9A9A;  /* tertiary — metadata, eyebrows */
+  --am-fg-4:           #6E6E6E;  /* disabled / scrubber inactive */
+
+  /* Accent — Apple Music Pink/Red */
+  --am-accent:         #FA2D48;
+  --am-accent-hover:   #FC3158;
+  --am-accent-pressed: #D82540;
+  --am-accent-soft:    rgba(250,45,72,0.12);
+
+  /* Semantic */
+  --am-divider:        #2E2E2E;
+  --am-divider-soft:   rgba(255,255,255,0.08);
+  --am-overlay-protect: linear-gradient(to top, rgba(0,0,0,0.72) 0%, rgba(0,0,0,0) 60%);
+
+  /* ============ RADII ============ */
+
+  --am-r-xs:  4px;
+  --am-r-sm:  6px;   /* album art, buttons */
+  --am-r-md:  10px;  /* tiles w/ padding */
+  --am-r-lg:  12px;  /* modals */
+  --am-r-pill: 999px;
+
+  /* ============ SPACING (4px base) ============ */
+
+  --am-s-1:  4px;
+  --am-s-2:  8px;
+  --am-s-3:  12px;
+  --am-s-4:  16px;
+  --am-s-5:  20px;
+  --am-s-6:  24px;
+  --am-s-7:  32px;
+  --am-s-8:  40px;
+  --am-s-9:  56px;
+  --am-s-10: 72px;
+
+  /* Layout */
+  --am-sidebar-w:   200px;
+  --am-transport-h: 72px;
+  --am-page-pad-x:  32px;
+  --am-page-pad-y:  24px;
+
+  /* ============ SHADOWS ============ */
+  --am-shadow-none: none;
+  --am-shadow-art:  0 20px 40px rgba(0,0,0,0.40);
+  --am-shadow-menu: 0 8px 24px rgba(0,0,0,0.50);
+
+  /* ============ MOTION ============ */
+  --am-ease:        cubic-bezier(0.25, 0.1, 0.25, 1);
+  --am-ease-enter:  cubic-bezier(0.4, 0, 0.2, 1);
+  --am-dur-fast:    150ms;
+  --am-dur-base:    200ms;
+  --am-dur-slow:    350ms;
+
+  /* ============ TYPOGRAPHY ============ */
+
+  /* Face — SF Pro is Apple system. Fall through to Inter on non-Apple OSes. */
+  --am-font-display: "SF Pro Display", -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue", Arial, sans-serif;
+  --am-font-text:    "SF Pro Text",    -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue", Arial, sans-serif;
+  --am-font-kr:      "Apple SD Gothic Neo", "SF Pro KR", -apple-system, "Noto Sans KR", sans-serif;
+  --am-font-mono:    "SF Mono", ui-monospace, Menlo, monospace;
+
+  /* Type tokens — [font-size]/[line-height] + weight */
+  --am-h1-size:    32px;  --am-h1-lh:    36px;  --am-h1-weight:   700;  --am-h1-track:  -0.01em;
+  --am-h2-size:    24px;  --am-h2-lh:    28px;  --am-h2-weight:   700;  --am-h2-track:  -0.005em;
+  --am-h3-size:    22px;  --am-h3-lh:    26px;  --am-h3-weight:   600;  --am-h3-track:  0;
+  --am-body-size:  16px;  --am-body-lh:  22px;  --am-body-weight: 400;
+  --am-small-size: 13px;  --am-small-lh: 16px;  --am-small-weight:400;
+  --am-eyebrow-size: 11px; --am-eyebrow-lh: 14px; --am-eyebrow-weight: 500; --am-eyebrow-track: 0.04em;
+}
+
+/* ============ SEMANTIC DEFAULTS ============ */
+
+html, body {
+  background: var(--am-bg);
+  color: var(--am-fg-1);
+  font-family: var(--am-font-text);
+  font-size: var(--am-body-size);
+  line-height: var(--am-body-lh);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  margin: 0;
+}
+
+h1, .am-h1 {
+  font-family: var(--am-font-display);
+  font-size: var(--am-h1-size);
+  line-height: var(--am-h1-lh);
+  font-weight: var(--am-h1-weight);
+  letter-spacing: var(--am-h1-track);
+  margin: 0;
+}
+h2, .am-h2 {
+  font-family: var(--am-font-display);
+  font-size: var(--am-h2-size);
+  line-height: var(--am-h2-lh);
+  font-weight: var(--am-h2-weight);
+  letter-spacing: var(--am-h2-track);
+  margin: 0;
+}
+h3, .am-h3 {
+  font-family: var(--am-font-display);
+  font-size: var(--am-h3-size);
+  line-height: var(--am-h3-lh);
+  font-weight: var(--am-h3-weight);
+  margin: 0;
+}
+p, .am-body {
+  font-size: var(--am-body-size);
+  line-height: var(--am-body-lh);
+  font-weight: var(--am-body-weight);
+  margin: 0;
+}
+.am-small {
+  font-size: var(--am-small-size);
+  line-height: var(--am-small-lh);
+  color: var(--am-fg-3);
+}
+.am-eyebrow {
+  font-size: var(--am-eyebrow-size);
+  line-height: var(--am-eyebrow-lh);
+  font-weight: var(--am-eyebrow-weight);
+  letter-spacing: var(--am-eyebrow-track);
+  text-transform: uppercase;
+  color: var(--am-fg-3);
+}
+
+/* ============ CONTROLS ============ */
+
+.am-btn {
+  font-family: var(--am-font-text);
+  font-size: 13px;
+  line-height: 1;
+  font-weight: 600;
+  padding: 8px 14px;
+  border-radius: var(--am-r-sm);
+  border: 0;
+  cursor: pointer;
+  transition: background var(--am-dur-base) var(--am-ease), opacity var(--am-dur-base) var(--am-ease);
+}
+.am-btn--primary {
+  background: var(--am-accent);
+  color: #fff;
+  border-radius: var(--am-r-sm);
+}
+.am-btn--primary:hover   { background: var(--am-accent-hover); }
+.am-btn--primary:active  { background: var(--am-accent-pressed); }
+.am-btn--ghost {
+  background: transparent;
+  color: var(--am-fg-1);
+}
+.am-btn--ghost:hover { opacity: 0.7; }
+
+.am-input {
+  background: var(--am-bg-elev-2);
+  border: 0;
+  color: var(--am-fg-1);
+  padding: 6px 10px 6px 28px;
+  border-radius: var(--am-r-sm);
+  font-size: 13px;
+  line-height: 18px;
+  outline: none;
+}
+.am-input::placeholder { color: var(--am-fg-3); }
+
+/* ============ SCROLLBAR (webkit) ============ */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: #3a3a3a; border-radius: 5px; border: 2px solid var(--am-bg); }
+::-webkit-scrollbar-track { background: transparent; }
